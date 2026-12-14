@@ -24,8 +24,8 @@ German README: [README_de.md](README_de.md)
 [![Storage](https://img.shields.io/badge/storage-SQLite%20(WAL)-blueviolet.svg)](https://sqlite.org/)
 [![MCP](https://img.shields.io/badge/MCP-stdio%20(51%20Tools)-blueviolet.svg)](https://modelcontextprotocol.io/)
 [![Status: alpha](https://img.shields.io/badge/status-0.1.0--alpha.29-orange.svg)](https://www.npmjs.com/package/ellmos-homebase-mcp)
-[![Tests](https://img.shields.io/badge/tests-239%20passed%20%7C%20100%25-brightgreen.svg)](tests/)
-[![Security SLA](https://img.shields.io/badge/security-48h%20SLA%20%7C%2030d%20Remediation-blue.svg)](SECURITY.md)
+[![Tests](https://img.shields.io/badge/tests-240%20passed%20%7C%20100%25-brightgreen.svg)](tests/)
+[![Security response](https://img.shields.io/badge/security-48h%20target%20%7C%20best%20effort-blue.svg)](SECURITY.md)
 [![Security: RunAsInvoker](https://img.shields.io/badge/security-RunAsInvoker%20(Non--Elevation)-success.svg)](SECURITY.md)
 [![Level 1 SBOM: Plain Text](https://img.shields.io/badge/Level%201%20SBOM-Plain--Text%20Audited-brightgreen.svg)](THIRD_PARTY_LICENSES.txt)
 [![Audit](https://img.shields.io/badge/audit-verified%202026--10--02-brightgreen.svg)](MARKETING-LOG.txt)
@@ -160,7 +160,7 @@ flowchart TD
 |  - Credential-Free Operation: INV-CRED-05 & INV-STAGE-06 (no tokens/secrets)  |
 |  - Multi-Host Lock Defense: INV-SYNC-09 (.gitignore sync/lock immunity)       |
 |  - Permissive Licensing: Zero-Copyleft stack (MIT, PSFL-2.0, Apache-2.0)     |
-|  - Statutory SLA & Disclaimer: INV-SLA-10 (48h response SLA, § 521 BGB)       |
+|  - Response Target & Disclaimer: INV-SLA-10 (48h best effort, § 521 BGB)      |
 +-------------------------------------------------------------------------------+
 ```
 
@@ -260,7 +260,7 @@ sequenceDiagram
 | **`INV-I18N-07`** | **Native Multilingual Schema Parity** | All 51 tool definitions, input schemas, and validation errors maintain 100% complete localization across 6 supported languages (`en`, `de`, `es`, `zh`, `ja`, `ru`). | `tests/test_i18n_completeness.py` |
 | **`INV-PERM-08`** | **Non-Elevation & RunAsInvoker Principle** | Homebase runs strictly in unprivileged user space. It requires no administrator or root privileges and ignores sensitive local dotfiles and system credentials. | `tests/test_repository_hygiene.py` |
 | **`INV-SYNC-09`** | **Multi-Host Lock & Conflict Discipline** | Strict exclusion of conflict copies (`*.sync-conflict-*`, `*-conflict-*`) and honor of multi-agent lock mechanisms (`LOCK.*`, `*.lock`) to preserve database integrity across hosts. | `tests/test_metadata.py` |
-| **`INV-SLA-10`** | **48h Response, 5-Day Triage & 30-Day Remediation SLA** | Security disclosures sent to `security@ellmos.ai`, `support@lukasgeiger.com`, or `security@open-bricks.org` receive guaranteed initial response in <=48h, triage within 5 business days, and verified remediation within 30 calendar days. | `SECURITY.md`, `tests/test_metadata.py` |
+| **`INV-SLA-10`** | **48h Response, 5-Day Triage & 30-Day Remediation Targets (best effort)** | Security disclosures reported through GitHub private vulnerability reporting have a best-effort target of an initial response in <=48h, triage within 5 business days, and remediation within 30 calendar days. | `SECURITY.md`, `tests/test_metadata.py` |
 
 ---
 
@@ -292,7 +292,7 @@ Homebase is purpose-built to solve architectural and operational challenges acro
 ### `[PERSONA-03]` Enterprise Security & Data Governance Officers
 - **Profile & Objective:** CISOs, SecOps teams, and compliance auditors in regulated industries (healthcare, finance, defense) evaluating developer agent toolchains.
 - **Pain Points:** Silent cloud telemetry, unvetted remote side-effects, privilege escalation risks, and missing SLA assurances.
-- **Homebase Solution:** Strict zero-egress architecture, fail-closed canonical engine seams (`MODE-CONTRACT.md`), unprivileged `RunAsInvoker` operation, and formal 48h Security Response SLA (`SECURITY.md`).
+- **Homebase Solution:** Strict zero-egress architecture, fail-closed canonical engine seams (`MODE-CONTRACT.md`), unprivileged `RunAsInvoker` operation, and a documented best-effort 48h security response target (`SECURITY.md`, not a contractual SLA).
 - **Reference Workflow:**
   ```json
   {"tool": "hb_policy_list_rules", "arguments": {}}
@@ -331,7 +331,7 @@ Homebase provides a uniquely comprehensive, local-first MCP capability stack com
 | **7. Tool Breadth & Surface** | **51 Tools across 14 Modules in single stdio server** | 1-5 API endpoints | 2-5 basic tools | Framework-level Python library (not MCP native) | Fragmented CLI utilities |
 | **8. Multilingual Schema Parity (`INV-I18N-07`)** | **Yes (Full en, de, es, zh, ja, ru schema coverage)** | English only | English only | English only | English only / None |
 | **9. Non-Elevation Security (`INV-PERM-08`)** | **Yes (Unprivileged RunAsInvoker, dotfile defense)** | Cloud SaaS (Tenant-isolation trust model) | Variable (Local file permissions) | Variable (Often runs in root containers) | Variable (User scripts) |
-| **10. Security Response SLA (`INV-SLA-10`)** | **Yes (Formal 48h Response, 5d Triage & 30d Remediation in `SECURITY.md`)** | Commercial SLA (Paid tiers only) | None / Best-effort community | None / Best-effort community | None |
+| **10. Security Response Targets (`INV-SLA-10`)** | **Best effort (48h Response, 5d Triage & 30d Remediation targets in `SECURITY.md`, no contractual SLA)** | Commercial SLA (Paid tiers only) | None / Best-effort community | None / Best-effort community | None |
 
 ---
 
@@ -595,11 +595,11 @@ Full inventory, Level 1 SBOM Invariant Cross-Reference Matrix, and non-elevation
 <a id="sec-16"></a><a id="security--vulnerability-reporting"></a>
 ## Security & Vulnerability Reporting
 
-`ellmos-homebase-mcp` strictly adheres to local-first, zero-egress, and non-elevation security principles. Full policies, SLAs, and security guarantees are documented in [SECURITY.md](SECURITY.md):
+`ellmos-homebase-mcp` strictly adheres to local-first, zero-egress, and non-elevation security principles. Full policies, best-effort response targets, and security guarantees are documented in [SECURITY.md](SECURITY.md):
 
 - **Supported Versions**: `0.1.0-alpha.x`
-- **Response SLA**: Initial acknowledgment and triage within **48 hours**. Detailed triage within 5 business days; remediation within 30 calendar days.
-- **Security Contacts**: `security@ellmos.ai`, `support@lukasgeiger.com`, and `security@open-bricks.org`.
+- **Response Targets (best effort, not a contractual SLA)**: Initial acknowledgment and triage within **48 hours**. Detailed triage within 5 business days; remediation within 30 calendar days.
+- **Security Contact**: [GitHub private vulnerability reporting](https://github.com/open201miles/homebase-mcp/security/advisories/new) (no monitored mailbox).
 - **Private Advisory**: [GitHub Security Advisories](https://github.com/open201miles/homebase-mcp/security/advisories).
 
 ---
@@ -633,9 +633,9 @@ This software is made available free of charge as an open-source project. Under 
 2. **Warranty Limitation**: In accordance with §§ 523, 524 BGB, warranty claims for material and legal defects (**Sach- und Rechtsmängel**) are excluded, except in cases where defects have been fraudulently concealed (**arglistiges Verschweigen**).
 3. **Local-First & Non-Elevation Principle**: `ellmos-homebase-mcp` is provided on an "as is" and "as available" basis without any express or implied warranty. Operators run Homebase in unprivileged user mode (`RunAsInvoker`) at their own discretion.
 
-### Coordinated Security Response SLA
-For vulnerability reporting or security inquiries, our coordinated disclosure policy guarantees an initial response within **48 hours** and triage within 5 business days:
-- Security Contact: `security@ellmos.ai` | `support@lukasgeiger.com` | `security@open-bricks.org`
+### Coordinated Security Response Targets
+For vulnerability reporting or security inquiries, our coordinated disclosure policy aims, on a best-effort basis, for an initial response within **48 hours** and triage within 5 business days (no contractual SLA):
+- Security Contact: [GitHub private vulnerability reporting](https://github.com/open201miles/homebase-mcp/security/advisories/new)
 - Advisory Portal: [GitHub Security Advisories](https://github.com/open201miles/homebase-mcp/security/advisories)
 - Policy Documentation: [`SECURITY.md`](SECURITY.md)
 

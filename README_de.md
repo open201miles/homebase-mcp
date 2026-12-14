@@ -24,8 +24,8 @@ Englisches README: [README.md](README.md)
 [![Storage](https://img.shields.io/badge/storage-SQLite%20(WAL)-blueviolet.svg)](https://sqlite.org/)
 [![MCP](https://img.shields.io/badge/MCP-stdio%20(51%20Tools)-blueviolet.svg)](https://modelcontextprotocol.io/)
 [![Status: alpha](https://img.shields.io/badge/status-0.1.0--alpha.29-orange.svg)](https://www.npmjs.com/package/ellmos-homebase-mcp)
-[![Tests](https://img.shields.io/badge/tests-239%20passed%20%7C%20100%25-brightgreen.svg)](tests/)
-[![Security SLA](https://img.shields.io/badge/security-48h%20SLA%20%7C%2030d%20Remediation-blue.svg)](SECURITY.md)
+[![Tests](https://img.shields.io/badge/tests-240%20passed%20%7C%20100%25-brightgreen.svg)](tests/)
+[![Sicherheitsreaktion](https://img.shields.io/badge/security-48h%20Ziel%20%7C%20nach%20bestem%20Bem%C3%BChen-blue.svg)](SECURITY.md)
 [![Security: RunAsInvoker](https://img.shields.io/badge/security-RunAsInvoker%20(Non--Elevation)-success.svg)](SECURITY.md)
 [![Level 1 SBOM: Reiner Text](https://img.shields.io/badge/Level%201%20SBOM-Reiner%20Text%20Gepr%C3%BCft-brightgreen.svg)](THIRD_PARTY_LICENSES.txt)
 [![Audit](https://img.shields.io/badge/audit-verified%202026--10--02-brightgreen.svg)](MARKETING-LOG.txt)
@@ -160,7 +160,7 @@ flowchart TD
 |  - Credential-Freier Betrieb: INV-CRED-05 & INV-STAGE-06 (Keine Tokens)       |
 |  - Multi-Host-Lock-Abwehr: INV-SYNC-09 (.gitignore Sync-/Lock-Immunität)     |
 |  - Freie Lizenzen: Zero-Copyleft-Stack (MIT, PSFL-2.0, Apache-2.0)            |
-|  - Gesetzliche SLA & Haftung: INV-SLA-10 (48h Response-SLA, § 521 BGB)       |
+|  - Reaktionsziel & Haftung: INV-SLA-10 (48h nach bestem Bemühen, § 521 BGB)  |
 +-------------------------------------------------------------------------------+
 ```
 
@@ -260,7 +260,7 @@ sequenceDiagram
 | **`INV-I18N-07`** | **Native mehrsprachige Schema-Parität** | Alle 51 Tool-Definitionen, Eingabeschemas und Validierungsfehler besitzen 100% vollständige Lokalisierung in 6 Sprachen (`en`, `de`, `es`, `zh`, `ja`, `ru`). | `tests/test_i18n_completeness.py` |
 | **`INV-PERM-08`** | **Rechte-Nicht-Eskalation & RunAsInvoker** | Homebase läuft strikt im unprivilegierten Benutzerraum. Es benötigt keinerlei Administrator- oder Root-Rechte und ignoriert sensitive Dotfiles und Systemanmeldedaten. | `tests/test_repository_hygiene.py` |
 | **`INV-SYNC-09`** | **Multi-Host Lock- & Konflikt-Disziplin** | Strikter Ausschluss von Konfliktkopien (`*.sync-conflict-*`, `*-conflict-*`) und Beachtung von Multi-Agenten-Sperrmechanismen (`LOCK.*`, `*.lock`). | `tests/test_metadata.py` |
-| **`INV-SLA-10`** | **48h Antwort, 5-Tage-Triage & 30-Tage-Behebung SLA** | Sicherheitsmeldungen an `security@ellmos.ai`, `support@lukasgeiger.com` oder `security@open-bricks.org` erhalten garantierte Erstantwort in <=48h, Triage in 5 Werktagen und Behebung in 30 Tagen. | `SECURITY.md`, `tests/test_metadata.py` |
+| **`INV-SLA-10`** | **48h Antwort, 5-Tage-Triage & 30-Tage-Behebung (Ziele nach bestem Bemühen)** | Für Sicherheitsmeldungen über die private Schwachstellenmeldung bei GitHub gelten als Ziel nach bestem Bemühen: Erstantwort in <=48h, Triage in 5 Werktagen und Behebung in 30 Tagen. | `SECURITY.md`, `tests/test_metadata.py` |
 
 ---
 
@@ -292,7 +292,7 @@ Homebase wurde speziell entwickelt, um architektonische und operative Herausford
 ### `[PERSONA-03]` Enterprise Security & Data Governance Officers
 - **Profil & Ziel:** CISOs, SecOps-Teams und Compliance-Auditoren in regulierten Branchen (Gesundheitswesen, Finanzen, öffentliche Hand), die KI-Toolchains bewerten.
 - **Herausforderungen:** Intransparente Cloud-Telemetrie, unüberprüfte Remote-Seiteneffekte, Privilegien-Eskalationsrisiken und fehlende SLA-Zusagen.
-- **Homebase-Lösung:** Strikte Zero-Egress-Architektur, Fail-Closed kanonische Engine-Seams (`MODE-CONTRACT.md`), unprivilegierter `RunAsInvoker`-Betrieb und verbindliche 48h Security Response SLA (`SECURITY.md`).
+- **Homebase-Lösung:** Strikte Zero-Egress-Architektur, Fail-Closed kanonische Engine-Seams (`MODE-CONTRACT.md`), unprivilegierter `RunAsInvoker`-Betrieb und ein dokumentiertes 48h-Reaktionsziel nach bestem Bemühen (`SECURITY.md`, keine vertragliche SLA).
 - **Referenz-Workflow:**
   ```json
   {"tool": "hb_policy_list_rules", "arguments": {}}
@@ -326,7 +326,7 @@ Homebase bietet einen umfassenden, lokal-zentrierten Funktionsumfang im direkten
 | **7. Werkzeugbreite & Oberfläche** | **51 Tools über 14 Module in einem einzigen stdio-Server** | 1-5 API-Endpunkte | 2-5 elementare Tools | Framework-Bibliothek (nicht nativ MCP) | Fragmentierte CLI-Skripte |
 | **8. Mehrsprachige Schema-Parität (`INV-I18N-07`)** | **Ja (Vollständige Abdeckung: en, de, es, zh, ja, ru)** | Nur Englisch | Nur Englisch | Nur Englisch | Nur Englisch / Keine |
 | **9. Nicht-Eskalationssicherheit (`INV-PERM-08`)** | **Ja (Unprivilegierter RunAsInvoker-Betrieb)** | Cloud SaaS (Tenant-Isolationsmodell) | Variabel (Lokale Dateiberechtigungen) | Variabel (Läuft oft in Root-Containern) | Variabel (Benutzerskripte) |
-| **10. Sicherheits-SLA (`INV-SLA-10`)** | **Ja (Verbindlich 48h Antwort, 5d Triage & 30d Behebung in `SECURITY.md`)** | Kommerzielles SLA (nur Bezahlpläne) | Keine / Community Best-Effort | Keine / Community Best-Effort | Keine |
+| **10. Sicherheits-Reaktionsziele (`INV-SLA-10`)** | **Nach bestem Bemühen (Ziele: 48h Antwort, 5d Triage & 30d Behebung in `SECURITY.md`, keine vertragliche SLA)** | Kommerzielles SLA (nur Bezahlpläne) | Keine / Community Best-Effort | Keine / Community Best-Effort | Keine |
 
 ---
 
@@ -577,11 +577,11 @@ Das vollständige Verzeichnis, die Level 1 SBOM Invarianten-Kreuzreferenzmatrix 
 <a id="sec-16"></a><a id="sicherheit--schwachstellenmeldung"></a>
 ## Sicherheit & Schwachstellenmeldung
 
-`ellmos-homebase-mcp` befolgt strikt das Local-First-, Zero-Egress- und Non-Elevation-Sicherheitsprinzip. Vollständige Richtlinien und SLAs finden sich in [SECURITY.md](SECURITY.md):
+`ellmos-homebase-mcp` befolgt strikt das Local-First-, Zero-Egress- und Non-Elevation-Sicherheitsprinzip. Vollständige Richtlinien und Reaktionsziele nach bestem Bemühen finden sich in [SECURITY.md](SECURITY.md):
 
 - **Unterstützte Versionen**: `0.1.0-alpha.x`
-- **Reaktions-SLA**: Erste Bestätigung und Triage innerhalb von **48 Stunden**. Detaillierte Einstufung binnen 5 Werktagen; Behebung innerhalb von 30 Kalendertagen.
-- **Sicherheitskontakte**: `security@ellmos.ai`, `support@lukasgeiger.com` und `security@open-bricks.org`.
+- **Reaktionsziele (nach bestem Bemühen, keine vertragliche SLA)**: Erste Bestätigung und Triage innerhalb von **48 Stunden**. Detaillierte Einstufung binnen 5 Werktagen; Behebung innerhalb von 30 Kalendertagen.
+- **Sicherheitskontakt**: [Private Schwachstellenmeldung bei GitHub](https://github.com/open201miles/homebase-mcp/security/advisories/new) (kein überwachtes Postfach).
 - **Sicherheitsmeldungen**: [GitHub Security Advisories](https://github.com/open201miles/homebase-mcp/security/advisories).
 
 ---
@@ -613,9 +613,9 @@ Diese Software wird als Open-Source-Projekt unentgeltlich zur Verfügung gestell
 2. **Gewährleistungsausschluss**: Gemäß §§ 523, 524 BGB ist die Gewährleistung für Sach- und Rechtsmängel ausgeschlossen, es sei denn, Mängel wurden arglistig verschwiegen (**arglistiges Verschweigen**).
 3. **Local-First & Non-Elevation Prinzip**: `ellmos-homebase-mcp` wird im aktuellen Zustand ("as is") und ohne ausdrückliche oder stillschweigende Garantie bereitgestellt. Anwender betreiben Homebase im unprivilegierten Benutzermodus (`RunAsInvoker`) auf eigenes Risiko.
 
-### Verbindliche Sicherheitsreaktions-SLA
-Für Sicherheitsmeldungen garantiert unsere Richtlinie zur koordinierten Offenlegung eine Erstantwort innerhalb von **48 Stunden** und eine Einstufung innerhalb von 5 Werktagen:
-- Sicherheitskontakt: `security@ellmos.ai` | `support@lukasgeiger.com` | `security@open-bricks.org`
+### Sicherheitsreaktionsziele
+Für Sicherheitsmeldungen strebt unsere Richtlinie zur koordinierten Offenlegung nach bestem Bemühen eine Erstantwort innerhalb von **48 Stunden** und eine Einstufung innerhalb von 5 Werktagen an (keine vertragliche SLA):
+- Sicherheitskontakt: [Private Schwachstellenmeldung bei GitHub](https://github.com/open201miles/homebase-mcp/security/advisories/new)
 - Advisory-Portal: [GitHub Security Advisories](https://github.com/open201miles/homebase-mcp/security/advisories)
 - Sicherheitsrichtlinie: [`SECURITY.md`](SECURITY.md)
 

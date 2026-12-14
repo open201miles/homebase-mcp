@@ -4,6 +4,12 @@ All notable changes to `ellmos-homebase-mcp` are tracked here.
 
 ## [Unreleased]
 
+### Security Reporting Channel Fix (After-Care) - 2026-11-21
+- `SECURITY.md`, `CODE_OF_CONDUCT.md`, `README.md` and `README_de.md` advertised `security@ellmos.ai`, `security@open-bricks.org`, `lukas@open-bricks.org` and `support@lukasgeiger.com`. `ellmos.ai` and `open-bricks.org` do not resolve and `lukasgeiger.com` has no mail exchanger, so reports sent there were never delivered. The supported channel is now GitHub private vulnerability reporting, which is enabled on this repository; the response times are described as best-effort targets, not an SLA.
+- Contract tests in `tests/test_metadata.py` previously *required* the dead addresses; they now require the advisory link, and `test_no_undeliverable_security_contacts_20261121` forbids the dead addresses in the public documents.
+- 2026-12-14 (review follow-up): `README.md`, `README_de.md`, `llms.txt` and both `THIRD_PARTY_LICENSES` files no longer promise a contractual SLA (badge, persona text, comparison matrix, `INV-SLA-10` titles, security sections); they now state the same best-effort targets as `SECURITY.md`. `test_no_contractual_security_sla_claims_20261214` keeps the old wording out.
+- Version `0.1.0-alpha.29` unchanged (version freeze). npm shows the previous `SECURITY.md` until the next publish.
+
 ### CI: Dependabot-Labels & Label-Sync - 2026-11-21
 - `.github/labels.yml` deklariert jetzt die von `.github/dependabot.yml` verwendeten Labels `dependencies`, `python`, `javascript` und `ci`. Dependabot meldete auf seinen PRs, dass `ci`/`dependencies` fehlen, und konnte sie nicht labeln.
 - `label-sync.yml` checkt das Repository vor `EndBug/label-sync` aus (`contents: read`, `persist-credentials: false`), weil `config-file` ein lokaler Pfad ist.

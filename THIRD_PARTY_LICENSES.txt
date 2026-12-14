@@ -59,6 +59,6 @@ All 10 architectural and runtime governance invariants are confirmed:
 - INV-I18N-07: Native Multilingual Schema Parity (en, de, es, zh, ja, ru)
 - INV-PERM-08: Non-Elevation & RunAsInvoker Principle (unprivileged user space)
 - INV-SYNC-09: Multi-Host Lock & Conflict Discipline (.gitignore & lock guards)
-- INV-SLA-10: 48h Response, 5-Day Triage & 30-Day Remediation SLA (SECURITY.md)
+- INV-SLA-10: 48h Response, 5-Day Triage & 30-Day Remediation Targets (best effort) (SECURITY.md)
 
 Refer to `THIRD_PARTY_LICENSES.md` for full cross-reference matrix and component analyses.

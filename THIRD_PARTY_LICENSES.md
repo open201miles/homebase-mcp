@@ -90,7 +90,7 @@ The following matrix maps the 10 architectural and runtime governance invariants
 | **`INV-I18N-07`** | **Native Multilingual Schema Parity** | `src/homebase/i18n.py` catalog mapping | MIT (`ellmos-homebase-mcp`) | CONFIRMED / VERIFIED | 51 tools localized across 6 languages (en, de, es, zh, ja, ru) |
 | **`INV-PERM-08`** | **Non-Elevation & RunAsInvoker Principle** | Standard unprivileged user execution | OS Native / PSFL-2.0 | CONFIRMED / VERIFIED | Unprivileged user space execution, dotfile immunity |
 | **`INV-SYNC-09`** | **Multi-Host Lock & Conflict Discipline** | `.gitignore`, `.npmignore`, repo conventions | MIT (`ellmos-homebase-mcp`) | CONFIRMED / VERIFIED | Exclusion of `*.sync-conflict-*`, honor of `LOCK.*` |
-| **`INV-SLA-10`** | **48h Response, 5-Day Triage & 30-Day Remediation SLA** | Coordinated vulnerability disclosure | MIT (`ellmos-homebase-mcp`) | CONFIRMED / VERIFIED | Bilingual `SECURITY.md`, dedicated response channels |
+| **`INV-SLA-10`** | **48h Response, 5-Day Triage & 30-Day Remediation Targets (best effort)** | Coordinated vulnerability disclosure | MIT (`ellmos-homebase-mcp`) | CONFIRMED / VERIFIED | Bilingual `SECURITY.md`, dedicated response channels |
 
 ---
 
@@ -109,7 +109,7 @@ All runtime components and architectural dependencies enforce the following 10 i
 | `INV-I18N-07` | Native Multilingual Schema Parity | CONFIRMED / VERIFIED | 51 tools localized across 6 languages (en, de, es, zh, ja, ru) |
 | `INV-PERM-08` | Non-Elevation & RunAsInvoker Principle | CONFIRMED / VERIFIED | Unprivileged user space execution, dotfile immunity |
 | `INV-SYNC-09` | Multi-Host Lock & Conflict Discipline | CONFIRMED / VERIFIED | Exclusion of `*.sync-conflict-*`, honor of `LOCK.*` |
-| `INV-SLA-10` | 48h Response, 5-Day Triage & 30-Day Remediation SLA | CONFIRMED / VERIFIED | Bilingual `SECURITY.md`, dedicated response channels |
+| `INV-SLA-10` | 48h Response, 5-Day Triage & 30-Day Remediation Targets (best effort) | CONFIRMED / VERIFIED | Bilingual `SECURITY.md`, dedicated response channels |
 
 ---
 

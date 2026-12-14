@@ -244,9 +244,9 @@ def test_readme_ecosystem_table_parity():
 def test_package_json_repository_and_homepage_urls():
     package = json.loads((REPO_ROOT / "package.json").read_text(encoding="utf-8"))
     assert "repository" in package
-    assert "ellmos-ai/ellmos-homebase-mcp" in str(package["repository"])
+    assert "open201miles/homebase-mcp" in str(package["repository"])
     assert "homepage" in package
-    assert "ellmos-ai/ellmos-homebase-mcp" in str(package["homepage"])
+    assert "open201miles/homebase-mcp" in str(package["homepage"])
 
 
 def test_gitignore_hygiene():
@@ -644,6 +644,12 @@ def test_ci_lifecycle_workflows_and_concurrency_hygiene():
     assert "cancel-in-progress: true" in auto_assign_text
     assert "pull-requests: write" in auto_assign_text
 
+    # pull_request_target runs share github.ref (the base branch); keying the
+    # concurrency group on it makes simultaneously opened PRs cancel each other.
+    for text in (welcome_text, auto_assign_text):
+        assert re.search(r"group:.*github\.event\.pull_request\.number", text)
+        assert not re.search(r"group:.*github\.ref\b", text)
+
     label_sync_file = workflows_dir / "label-sync.yml"
     assert label_sync_file.is_file(), "label-sync.yml workflow must exist"
     label_sync_text = label_sync_file.read_text(encoding="utf-8")
@@ -652,6 +658,8 @@ def test_ci_lifecycle_workflows_and_concurrency_hygiene():
     assert "cancel-in-progress: true" in label_sync_text
     assert "config-file: .github/labels.yml" in label_sync_text
     assert "issues: write" in label_sync_text
+    assert "contents: read" in label_sync_text
+    assert re.search(r"uses:\s*actions/checkout@", label_sync_text), "label-sync needs a checkout for its local config-file"
 
     stale_file = workflows_dir / "stale.yml"
     assert stale_file.is_file(), "stale.yml workflow must exist"
@@ -683,6 +691,16 @@ def test_canonical_labels_and_governance_parity():
     ]
     for label in expected_labels:
         assert f"name: {label}" in labels_text or f"name: '{label}'" in labels_text, f"Missing label {label} in labels.yml"
+
+
+def test_dependabot_labels_are_declared_in_labels_yml():
+    labels_text = (REPO_ROOT / ".github" / "labels.yml").read_text(encoding="utf-8")
+    declared = set(re.findall(r"^- name:\s*'?([^'\n]+?)'?\s*$", labels_text, flags=re.MULTILINE))
+    dependabot_text = (REPO_ROOT / ".github" / "dependabot.yml").read_text(encoding="utf-8")
+    used = set(re.findall(r"^\s+-\s*\"([^\"]+)\"\s*$", dependabot_text, flags=re.MULTILINE))
+    assert used, "dependabot.yml should declare labels"
+    missing = used - declared
+    assert not missing, f"Labels used by dependabot.yml but missing in labels.yml: {sorted(missing)}"
 
 
 def test_multi_host_sync_and_canonical_lock_gitignore_guards():
@@ -956,3 +974,28 @@ def test_no_undeliverable_security_contacts_20261121():
             assert address not in text, f"{name} still advertises the undeliverable address {address}"
     security = (REPO_ROOT / "SECURITY.md").read_text(encoding="utf-8")
     assert "security/advisories/new" in security
+
+
+def test_no_contractual_security_sla_claims_20261214():
+    """SECURITY.md describes best-effort response targets, so no public doc may promise an SLA.
+
+    Review finding on PR #21 (2026-11-21): the READMEs still carried a 48h SLA badge,
+    "formal"/"binding" SLA claims and "guarantees an initial response" wording.
+    """
+    stale = (
+        "48h%20SLA",
+        "Formal 48h",
+        "formal 48h",
+        "Verbindlich 48h",
+        "verbindliche 48h",
+        "guarantees an initial response",
+        "garantiert unsere Richtlinie",
+        "**Response SLA**",
+        "**Reaktions-SLA**",
+        "Remediation SLA",
+        "48h SLA",
+    )
+    for name in ("README.md", "README_de.md", "llms.txt", "THIRD_PARTY_LICENSES.md", "THIRD_PARTY_LICENSES.txt"):
+        text = (REPO_ROOT / name).read_text(encoding="utf-8")
+        for phrase in stale:
+            assert phrase not in text, f"{name} still promises a contractual response time: {phrase!r}"

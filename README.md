@@ -19,20 +19,20 @@ German README: [README_de.md](README_de.md)
 [![npm version](https://img.shields.io/npm/v/ellmos-homebase-mcp.svg)](https://www.npmjs.com/package/ellmos-homebase-mcp)
 [![Python Matrix](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg)](https://nodejs.org/)
-[![Platforms](https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20macOS-informational.svg)](https://github.com/ellmos-ai/ellmos-homebase-mcp)
+[![Platforms](https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20macOS-informational.svg)](https://github.com/open201miles/homebase-mcp)
 [![Privacy](https://img.shields.io/badge/privacy-100%25%20Local--First%20%7C%20Zero--Egress-success.svg)](SECURITY.md)
 [![Storage](https://img.shields.io/badge/storage-SQLite%20(WAL)-blueviolet.svg)](https://sqlite.org/)
 [![MCP](https://img.shields.io/badge/MCP-stdio%20(51%20Tools)-blueviolet.svg)](https://modelcontextprotocol.io/)
 [![Status: alpha](https://img.shields.io/badge/status-0.1.0--alpha.29-orange.svg)](https://www.npmjs.com/package/ellmos-homebase-mcp)
 [![Tests](https://img.shields.io/badge/tests-240%20passed%20%7C%20100%25-brightgreen.svg)](tests/)
-[![Security SLA](https://img.shields.io/badge/security-48h%20SLA%20%7C%2030d%20Remediation-blue.svg)](SECURITY.md)
+[![Security response](https://img.shields.io/badge/security-48h%20target%20%7C%20best%20effort-blue.svg)](SECURITY.md)
 [![Security: RunAsInvoker](https://img.shields.io/badge/security-RunAsInvoker%20(Non--Elevation)-success.svg)](SECURITY.md)
 [![Level 1 SBOM: Plain Text](https://img.shields.io/badge/Level%201%20SBOM-Plain--Text%20Audited-brightgreen.svg)](THIRD_PARTY_LICENSES.txt)
 [![Audit](https://img.shields.io/badge/audit-verified%202026--10--02-brightgreen.svg)](MARKETING-LOG.txt)
 [![Last-Checked](https://img.shields.io/badge/Last--Checked-2026--11--14-success.svg)](CHANGELOG.md)
 [![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 [![LLMs-Ready](https://img.shields.io/badge/LLMs--Ready-llms.txt-blueviolet.svg)](llms.txt)
-[![Homebase tests](https://github.com/ellmos-ai/ellmos-homebase-mcp/actions/workflows/tests.yml/badge.svg)](https://github.com/ellmos-ai/ellmos-homebase-mcp/actions/workflows/tests.yml)
+[![Homebase tests](https://github.com/open201miles/homebase-mcp/actions/workflows/tests.yml/badge.svg)](https://github.com/open201miles/homebase-mcp/actions/workflows/tests.yml)
 
 **Discoverability:** Published on [npm](https://www.npmjs.com/package/ellmos-homebase-mcp) as `ellmos-homebase-mcp` and maintained in the [`ellmos-ai`](https://github.com/ellmos-ai) organization.
 
@@ -160,7 +160,7 @@ flowchart TD
 |  - Credential-Free Operation: INV-CRED-05 & INV-STAGE-06 (no tokens/secrets)  |
 |  - Multi-Host Lock Defense: INV-SYNC-09 (.gitignore sync/lock immunity)       |
 |  - Permissive Licensing: Zero-Copyleft stack (MIT, PSFL-2.0, Apache-2.0)     |
-|  - Statutory SLA & Disclaimer: INV-SLA-10 (48h response SLA, § 521 BGB)       |
+|  - Response Target & Disclaimer: INV-SLA-10 (48h best effort, § 521 BGB)      |
 +-------------------------------------------------------------------------------+
 ```
 
@@ -260,7 +260,7 @@ sequenceDiagram
 | **`INV-I18N-07`** | **Native Multilingual Schema Parity** | All 51 tool definitions, input schemas, and validation errors maintain 100% complete localization across 6 supported languages (`en`, `de`, `es`, `zh`, `ja`, `ru`). | `tests/test_i18n_completeness.py` |
 | **`INV-PERM-08`** | **Non-Elevation & RunAsInvoker Principle** | Homebase runs strictly in unprivileged user space. It requires no administrator or root privileges and ignores sensitive local dotfiles and system credentials. | `tests/test_repository_hygiene.py` |
 | **`INV-SYNC-09`** | **Multi-Host Lock & Conflict Discipline** | Strict exclusion of conflict copies (`*.sync-conflict-*`, `*-conflict-*`) and honor of multi-agent lock mechanisms (`LOCK.*`, `*.lock`) to preserve database integrity across hosts. | `tests/test_metadata.py` |
-| **`INV-SLA-10`** | **48h Response, 5-Day Triage & 30-Day Remediation SLA** | Security disclosures reported through GitHub private vulnerability reporting have a best-effort target of an initial response in <=48h, triage within 5 business days, and remediation within 30 calendar days. | `SECURITY.md`, `tests/test_metadata.py` |
+| **`INV-SLA-10`** | **48h Response, 5-Day Triage & 30-Day Remediation Targets (best effort)** | Security disclosures reported through GitHub private vulnerability reporting have a best-effort target of an initial response in <=48h, triage within 5 business days, and remediation within 30 calendar days. | `SECURITY.md`, `tests/test_metadata.py` |
 
 ---
 
@@ -292,7 +292,7 @@ Homebase is purpose-built to solve architectural and operational challenges acro
 ### `[PERSONA-03]` Enterprise Security & Data Governance Officers
 - **Profile & Objective:** CISOs, SecOps teams, and compliance auditors in regulated industries (healthcare, finance, defense) evaluating developer agent toolchains.
 - **Pain Points:** Silent cloud telemetry, unvetted remote side-effects, privilege escalation risks, and missing SLA assurances.
-- **Homebase Solution:** Strict zero-egress architecture, fail-closed canonical engine seams (`MODE-CONTRACT.md`), unprivileged `RunAsInvoker` operation, and formal 48h Security Response SLA (`SECURITY.md`).
+- **Homebase Solution:** Strict zero-egress architecture, fail-closed canonical engine seams (`MODE-CONTRACT.md`), unprivileged `RunAsInvoker` operation, and a documented best-effort 48h security response target (`SECURITY.md`, not a contractual SLA).
 - **Reference Workflow:**
   ```json
   {"tool": "hb_policy_list_rules", "arguments": {}}
@@ -331,7 +331,7 @@ Homebase provides a uniquely comprehensive, local-first MCP capability stack com
 | **7. Tool Breadth & Surface** | **51 Tools across 14 Modules in single stdio server** | 1-5 API endpoints | 2-5 basic tools | Framework-level Python library (not MCP native) | Fragmented CLI utilities |
 | **8. Multilingual Schema Parity (`INV-I18N-07`)** | **Yes (Full en, de, es, zh, ja, ru schema coverage)** | English only | English only | English only | English only / None |
 | **9. Non-Elevation Security (`INV-PERM-08`)** | **Yes (Unprivileged RunAsInvoker, dotfile defense)** | Cloud SaaS (Tenant-isolation trust model) | Variable (Local file permissions) | Variable (Often runs in root containers) | Variable (User scripts) |
-| **10. Security Response SLA (`INV-SLA-10`)** | **Yes (Formal 48h Response, 5d Triage & 30d Remediation in `SECURITY.md`)** | Commercial SLA (Paid tiers only) | None / Best-effort community | None / Best-effort community | None |
+| **10. Security Response Targets (`INV-SLA-10`)** | **Best effort (48h Response, 5d Triage & 30d Remediation targets in `SECURITY.md`, no contractual SLA)** | Commercial SLA (Paid tiers only) | None / Best-effort community | None / Best-effort community | None |
 
 ---
 
@@ -393,7 +393,7 @@ ellmos-homebase
 ### Option 2: Install From Source
 
 ```powershell
-git clone https://github.com/ellmos-ai/ellmos-homebase-mcp.git
+git clone https://github.com/open201miles/homebase-mcp.git
 cd ellmos-homebase-mcp
 $env:PYTHONIOENCODING = "utf-8"
 python -m pip install -e ".[dev]"
@@ -542,29 +542,29 @@ This MCP server is part of the **[ellmos-ai](https://github.com/ellmos-ai)** eco
 
 | Server | Tools | Focus | npm |
 |--------|-------|-------|-----|
-| [FileCommander](https://github.com/ellmos-ai/ellmos-filecommander-mcp) | 47 | Filesystem, process management, interactive sessions, cloud-lock-safe operations | [`ellmos-filecommander-mcp`](https://www.npmjs.com/package/ellmos-filecommander-mcp) |
-| [CodeCommander](https://github.com/ellmos-ai/ellmos-codecommander-mcp) | 23 | Code analysis, JSON repair, imports, diffs, regex | [`ellmos-codecommander-mcp`](https://www.npmjs.com/package/ellmos-codecommander-mcp) |
-| [Clatcher](https://github.com/ellmos-ai/ellmos-clatcher-mcp) | 12 | File repair, format conversion, batch operations | [`ellmos-clatcher-mcp`](https://www.npmjs.com/package/ellmos-clatcher-mcp) |
-| [n8n Manager](https://github.com/ellmos-ai/n8n-manager-mcp) | 19 | n8n workflow management via AI assistants | [`n8n-manager-mcp`](https://www.npmjs.com/package/n8n-manager-mcp) |
-| [ControlCenter](https://github.com/ellmos-ai/ellmos-controlcenter-mcp) | 20 | MCP stack discovery, profile management, control plane | [`ellmos-controlcenter-mcp`](https://www.npmjs.com/package/ellmos-controlcenter-mcp) |
-| **[Homebase](https://github.com/ellmos-ai/ellmos-homebase-mcp)** | **51** | **Local-first LLM memory, knowledge, state, routing, swarm orchestration** | **[`ellmos-homebase-mcp`](https://www.npmjs.com/package/ellmos-homebase-mcp)** (alpha) |
-| [ServerCommander](https://github.com/ellmos-ai/ellmos-servercommander-mcp) | 8 | Server operations: health checks, log analysis, deploy dry-runs, mail diagnostics | [`ellmos-servercommander-mcp`](https://www.npmjs.com/package/ellmos-servercommander-mcp) (alpha) |
-| [Blender Use](https://github.com/ellmos-ai/ellmos-blender-use-mcp) | 3 | Headless Blender asset QA and FBX reimport verification | [`ellmos-blender-use-mcp`](https://www.npmjs.com/package/ellmos-blender-use-mcp) (alpha) |
-| [Open Compute](https://github.com/ellmos-ai/open-compute-mcp) | 10 | Model-agnostic computer use: capture, safety-gated actions, Windows UIA | [`open-compute-mcp`](https://www.npmjs.com/package/open-compute-mcp) (alpha) |
+| [FileCommander](https://github.com/open201miles/filecommander-mcp) | 47 | Filesystem, process management, interactive sessions, cloud-lock-safe operations | [`ellmos-filecommander-mcp`](https://www.npmjs.com/package/ellmos-filecommander-mcp) |
+| [CodeCommander](https://github.com/open201miles/codecommander-mcp) | 23 | Code analysis, JSON repair, imports, diffs, regex | [`ellmos-codecommander-mcp`](https://www.npmjs.com/package/ellmos-codecommander-mcp) |
+| [Clatcher](https://github.com/open201miles/clatcher-mcp) | 12 | File repair, format conversion, batch operations | [`ellmos-clatcher-mcp`](https://www.npmjs.com/package/ellmos-clatcher-mcp) |
+| [n8n Manager](https://github.com/open201miles/n8n-manager-mcp) | 19 | n8n workflow management via AI assistants | [`n8n-manager-mcp`](https://www.npmjs.com/package/n8n-manager-mcp) |
+| [ControlCenter](https://github.com/open201miles/controlcenter-mcp) | 20 | MCP stack discovery, profile management, control plane | [`ellmos-controlcenter-mcp`](https://www.npmjs.com/package/ellmos-controlcenter-mcp) |
+| **[Homebase](https://github.com/open201miles/homebase-mcp)** | **51** | **Local-first LLM memory, knowledge, state, routing, swarm orchestration** | **[`ellmos-homebase-mcp`](https://www.npmjs.com/package/ellmos-homebase-mcp)** (alpha) |
+| [ServerCommander](https://github.com/open201miles/servercommander-mcp) | 8 | Server operations: health checks, log analysis, deploy dry-runs, mail diagnostics | [`ellmos-servercommander-mcp`](https://www.npmjs.com/package/ellmos-servercommander-mcp) (alpha) |
+| [Blender Use](https://github.com/open201miles/blender-use-mcp) | 3 | Headless Blender asset QA and FBX reimport verification | [`ellmos-blender-use-mcp`](https://www.npmjs.com/package/ellmos-blender-use-mcp) (alpha) |
+| [Open Compute](https://github.com/open201miles/open-compute-mcp) | 10 | Model-agnostic computer use: capture, safety-gated actions, Windows UIA | [`open-compute-mcp`](https://www.npmjs.com/package/open-compute-mcp) (alpha) |
 
 ### AI Infrastructure
 
 | Project | Description |
 |---------|-------------|
 | [BACH](https://github.com/ellmos-ai/bach) | Local-first text-based OS for LLM agents — 113+ handlers, 550+ tools, SQLite memory |
-| [open-compute](https://github.com/ellmos-ai/open-compute) | Model-agnostic computer-use core powering Open Compute MCP |
-| [clutch](https://github.com/ellmos-ai/clutch) | Provider-neutral LLM orchestration with auto-routing and budget tracking |
+| [open-compute](https://github.com/open201miles/open-compute) | Model-agnostic computer-use core powering Open Compute MCP |
+| [clutch](https://github.com/open201miles/clutch) | Provider-neutral LLM orchestration with auto-routing and budget tracking |
 | [rinnsal](https://github.com/ellmos-ai/rinnsal) | Lightweight agent memory, connectors, and automation infrastructure |
-| [ellmos-stack](https://github.com/ellmos-ai/ellmos-stack) | Self-hosted AI research stack (Ollama + n8n + Rinnsal + KnowledgeDigest) |
-| [MarbleRun](https://github.com/ellmos-ai/MarbleRun) | Autonomous agent chain framework for Claude Code |
-| [gardener](https://github.com/ellmos-ai/gardener) | Minimalist database-driven LLM OS prototype (4 functions, 1 table) |
-| [ellmos-tests](https://github.com/ellmos-ai/ellmos-tests) | Testing framework for LLM operating systems (7 dimensions) |
-| [agent-ops-stack](https://github.com/ellmos-ai/agent-ops-stack) | Manifest-based Git fetch blueprint; its manifest lists Homebase as `homebase-mcp` with the declared `mcp-runtime`, `memory-facade`, and `task-facade` labels. Follow Homebase's setup instructions. |
+| [ellmos-stack](https://github.com/open201miles/201miles-stack) | Self-hosted AI research stack (Ollama + n8n + Rinnsal + KnowledgeDigest) |
+| [MarbleRun](https://github.com/open201miles/marblerun) | Autonomous agent chain framework for Claude Code |
+| [gardener](https://github.com/open201miles/gardener) | Minimalist database-driven LLM OS prototype (4 functions, 1 table) |
+| [ellmos-tests](https://github.com/open201miles/201miles-tests) | Testing framework for LLM operating systems (7 dimensions) |
+| [agent-ops-stack](https://github.com/open201miles/agent-ops-stack) | Manifest-based Git fetch blueprint; its manifest lists Homebase as `homebase-mcp` with the declared `mcp-runtime`, `memory-facade`, and `task-facade` labels. Follow Homebase's setup instructions. |
 
 ### Desktop Software & Sibling Ecosystem
 
@@ -579,7 +579,7 @@ Our partner umbrella organization **[open-bricks](https://github.com/open-bricks
 | [DevCenter](https://github.com/dev-bricks/DevCenter) | `dev-bricks` | Developer workspace hub and multi-repository management |
 | [CodeBox](https://github.com/dev-bricks/CodeBox) | `dev-bricks` | Isolated sandbox runner and local code execution assistant |
 | [MemoryHooker](https://github.com/ellmos-ai/memoryhooker-provenance) | `ellmos-ai` | Hook-based LLM memory provenance and session injection gate |
-| [sqlite-transit-sync](https://github.com/ellmos-ai/sqlite-transit-sync) | `ellmos-ai` | Zero-dependency SQLite schema migration & replication layer |
+| [sqlite-transit-sync](https://github.com/open201miles/sqlite-transit-sync) | `ellmos-ai` | Zero-dependency SQLite schema migration & replication layer |
 
 ---
 
@@ -595,12 +595,12 @@ Full inventory, Level 1 SBOM Invariant Cross-Reference Matrix, and non-elevation
 <a id="sec-16"></a><a id="security--vulnerability-reporting"></a>
 ## Security & Vulnerability Reporting
 
-`ellmos-homebase-mcp` strictly adheres to local-first, zero-egress, and non-elevation security principles. Full policies, SLAs, and security guarantees are documented in [SECURITY.md](SECURITY.md):
+`ellmos-homebase-mcp` strictly adheres to local-first, zero-egress, and non-elevation security principles. Full policies, best-effort response targets, and security guarantees are documented in [SECURITY.md](SECURITY.md):
 
 - **Supported Versions**: `0.1.0-alpha.x`
-- **Response SLA**: Initial acknowledgment and triage within **48 hours**. Detailed triage within 5 business days; remediation within 30 calendar days.
-- **Security Contact**: [GitHub private vulnerability reporting](https://github.com/ellmos-ai/ellmos-homebase-mcp/security/advisories/new) (no monitored mailbox).
-- **Private Advisory**: [GitHub Security Advisories](https://github.com/ellmos-ai/ellmos-homebase-mcp/security/advisories).
+- **Response Targets (best effort, not a contractual SLA)**: Initial acknowledgment and triage within **48 hours**. Detailed triage within 5 business days; remediation within 30 calendar days.
+- **Security Contact**: [GitHub private vulnerability reporting](https://github.com/open201miles/homebase-mcp/security/advisories/new) (no monitored mailbox).
+- **Private Advisory**: [GitHub Security Advisories](https://github.com/open201miles/homebase-mcp/security/advisories).
 
 ---
 
@@ -633,10 +633,10 @@ This software is made available free of charge as an open-source project. Under 
 2. **Warranty Limitation**: In accordance with §§ 523, 524 BGB, warranty claims for material and legal defects (**Sach- und Rechtsmängel**) are excluded, except in cases where defects have been fraudulently concealed (**arglistiges Verschweigen**).
 3. **Local-First & Non-Elevation Principle**: `ellmos-homebase-mcp` is provided on an "as is" and "as available" basis without any express or implied warranty. Operators run Homebase in unprivileged user mode (`RunAsInvoker`) at their own discretion.
 
-### Coordinated Security Response SLA
-For vulnerability reporting or security inquiries, our coordinated disclosure policy guarantees an initial response within **48 hours** and triage within 5 business days:
-- Security Contact: [GitHub private vulnerability reporting](https://github.com/ellmos-ai/ellmos-homebase-mcp/security/advisories/new)
-- Advisory Portal: [GitHub Security Advisories](https://github.com/ellmos-ai/ellmos-homebase-mcp/security/advisories)
+### Coordinated Security Response Targets
+For vulnerability reporting or security inquiries, our coordinated disclosure policy aims, on a best-effort basis, for an initial response within **48 hours** and triage within 5 business days (no contractual SLA):
+- Security Contact: [GitHub private vulnerability reporting](https://github.com/open201miles/homebase-mcp/security/advisories/new)
+- Advisory Portal: [GitHub Security Advisories](https://github.com/open201miles/homebase-mcp/security/advisories)
 - Policy Documentation: [`SECURITY.md`](SECURITY.md)
 
 ---

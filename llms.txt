@@ -1,6 +1,6 @@
 # ellmos-homebase-mcp
 
-Canonical repository: https://github.com/ellmos-ai/ellmos-homebase-mcp
+Canonical repository: https://github.com/open201miles/homebase-mcp
 Package: https://www.npmjs.com/package/ellmos-homebase-mcp
 License: MIT
 Attribution: NOTICE
@@ -13,7 +13,7 @@ Important files:
 - `README.md`: English installation and usage guide with 18-point dual reciprocal quick navigation, ASCII Four-View Architectural Topology projection, 4 target personas, 10-dimension comparative matrix, Mermaid architecture and sequence diagrams, and Section 18 § 521 BGB statutory disclaimer.
 - `README_de.md`: German installation and usage guide with 18-point dual reciprocal quick navigation, ASCII Four-View Architectural Topology projection, 4 target personas, 10-dimension comparative matrix, Mermaid architecture and sequence diagrams, and Section 18 § 521 BGB statutory disclaimer.
 - `NOTICE`: Canonical copyright attribution for Lukas Geiger, ellmos-ai, and open-bricks.
-- `SECURITY.md`: Bilingual security policy with local-first guarantees, 48h SLA, 30d remediation, and invariant matrix.
+- `SECURITY.md`: Bilingual security policy with local-first guarantees, best-effort 48h response and 30d remediation targets, and invariant matrix.
 - `CODE_OF_CONDUCT.md`: Community standards (Contributor Covenant v2.1) with English/German guidance.
 - `CONTRIBUTING.md`: Contribution workflow, local verification commands, and invariant checklist.
 - `llm.txt`: Compact LLM discovery companion pointing to `llms.txt`.
@@ -52,7 +52,7 @@ Tool namespace groups:
 
 ## Related projects
 
-- [agent-ops-stack](https://github.com/ellmos-ai/agent-ops-stack): Manifest-based Git fetch blueprint; its manifest lists Homebase as `homebase-mcp` with the declared `mcp-runtime`, `memory-facade`, and `task-facade` labels. Follow Homebase's setup instructions.
+- [agent-ops-stack](https://github.com/open201miles/agent-ops-stack): Manifest-based Git fetch blueprint; its manifest lists Homebase as `homebase-mcp` with the declared `mcp-runtime`, `memory-facade`, and `task-facade` labels. Follow Homebase's setup instructions.
 
 ## Audience
 

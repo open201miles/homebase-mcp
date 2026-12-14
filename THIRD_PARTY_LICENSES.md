@@ -1,6 +1,6 @@
 # Third-Party License Review & Level 1 SBOM
 
-> **Project:** `ellmos-ai/ellmos-homebase-mcp`<br>
+> **Project:** `open201miles/homebase-mcp`<br>
 > **Audited:** Stand: 2026-09-21 (Re-verified Stand: 2026-09-26, Re-audited Stand: 2026-09-29, Re-audited Stand: 2026-10-02)<br>
 > **Repository License:** [MIT License](LICENSE)<br>
 > **Attribution:** [NOTICE](NOTICE) | Text Inventory: [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt)<br>
@@ -68,10 +68,10 @@ The npm package does not vendor Node dependencies; they are resolved and install
 | Source | License | Architectural Synergies |
 |---|---|---|
 | `modelcontextprotocol/python-sdk` | MIT | Reference architecture for stdio MCP JSON-RPC protocol handling; decoupled via standard library. |
-| `ellmos-ai/gardener` | MIT | Conceptual baseline for minimalist database-driven LLM OS memory and state. |
+| `open201miles/gardener` | MIT | Conceptual baseline for minimalist database-driven LLM OS memory and state. |
 | `ellmos-ai/rinnsal` | MIT | Reference for agentic memory queues, connectors, and automation primitives. |
 | `ellmos-ai/bach` | MIT | Core local-first operating system and tooling harness for local LLM models. |
-| `ellmos-ai/sqlite-transit-sync` | MIT | Zero-dependency SQLite schema migration & replication protocol. |
+| `open201miles/sqlite-transit-sync` | MIT | Zero-dependency SQLite schema migration & replication protocol. |
 
 ---
 
@@ -90,7 +90,7 @@ The following matrix maps the 10 architectural and runtime governance invariants
 | **`INV-I18N-07`** | **Native Multilingual Schema Parity** | `src/homebase/i18n.py` catalog mapping | MIT (`ellmos-homebase-mcp`) | CONFIRMED / VERIFIED | 51 tools localized across 6 languages (en, de, es, zh, ja, ru) |
 | **`INV-PERM-08`** | **Non-Elevation & RunAsInvoker Principle** | Standard unprivileged user execution | OS Native / PSFL-2.0 | CONFIRMED / VERIFIED | Unprivileged user space execution, dotfile immunity |
 | **`INV-SYNC-09`** | **Multi-Host Lock & Conflict Discipline** | `.gitignore`, `.npmignore`, repo conventions | MIT (`ellmos-homebase-mcp`) | CONFIRMED / VERIFIED | Exclusion of `*.sync-conflict-*`, honor of `LOCK.*` |
-| **`INV-SLA-10`** | **48h Response, 5-Day Triage & 30-Day Remediation SLA** | Coordinated vulnerability disclosure | MIT (`ellmos-homebase-mcp`) | CONFIRMED / VERIFIED | Bilingual `SECURITY.md`, dedicated response channels |
+| **`INV-SLA-10`** | **48h Response, 5-Day Triage & 30-Day Remediation Targets (best effort)** | Coordinated vulnerability disclosure | MIT (`ellmos-homebase-mcp`) | CONFIRMED / VERIFIED | Bilingual `SECURITY.md`, dedicated response channels |
 
 ---
 
@@ -109,7 +109,7 @@ All runtime components and architectural dependencies enforce the following 10 i
 | `INV-I18N-07` | Native Multilingual Schema Parity | CONFIRMED / VERIFIED | 51 tools localized across 6 languages (en, de, es, zh, ja, ru) |
 | `INV-PERM-08` | Non-Elevation & RunAsInvoker Principle | CONFIRMED / VERIFIED | Unprivileged user space execution, dotfile immunity |
 | `INV-SYNC-09` | Multi-Host Lock & Conflict Discipline | CONFIRMED / VERIFIED | Exclusion of `*.sync-conflict-*`, honor of `LOCK.*` |
-| `INV-SLA-10` | 48h Response, 5-Day Triage & 30-Day Remediation SLA | CONFIRMED / VERIFIED | Bilingual `SECURITY.md`, dedicated response channels |
+| `INV-SLA-10` | 48h Response, 5-Day Triage & 30-Day Remediation Targets (best effort) | CONFIRMED / VERIFIED | Bilingual `SECURITY.md`, dedicated response channels |
 
 ---
 

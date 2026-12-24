@@ -20,15 +20,11 @@ German README: [README_de.md](README_de.md)
 [![Python Matrix](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg)](https://nodejs.org/)
 [![Platforms](https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20macOS-informational.svg)](https://github.com/open201miles/homebase-mcp)
-[![Privacy](https://img.shields.io/badge/privacy-100%25%20Local--First%20%7C%20Zero--Egress-success.svg)](SECURITY.md)
 [![Storage](https://img.shields.io/badge/storage-SQLite%20(WAL)-blueviolet.svg)](https://sqlite.org/)
 [![MCP](https://img.shields.io/badge/MCP-stdio%20(51%20Tools)-blueviolet.svg)](https://modelcontextprotocol.io/)
 [![Status: alpha](https://img.shields.io/badge/status-0.1.0--alpha.29-orange.svg)](https://www.npmjs.com/package/ellmos-homebase-mcp)
-[![Tests](https://img.shields.io/badge/tests-240%20passed%20%7C%20100%25-brightgreen.svg)](tests/)
 [![Security response](https://img.shields.io/badge/security-48h%20target%20%7C%20best%20effort-blue.svg)](SECURITY.md)
 [![Security: RunAsInvoker](https://img.shields.io/badge/security-RunAsInvoker%20(Non--Elevation)-success.svg)](SECURITY.md)
-[![Level 1 SBOM: Plain Text](https://img.shields.io/badge/Level%201%20SBOM-Plain--Text%20Audited-brightgreen.svg)](THIRD_PARTY_LICENSES.txt)
-[![Audit](https://img.shields.io/badge/audit-verified%202026--10--02-brightgreen.svg)](MARKETING-LOG.txt)
 [![Last-Checked](https://img.shields.io/badge/Last--Checked-2026--11--14-success.svg)](CHANGELOG.md)
 [![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 [![LLMs-Ready](https://img.shields.io/badge/LLMs--Ready-llms.txt-blueviolet.svg)](llms.txt)
@@ -46,7 +42,7 @@ German README: [README_de.md](README_de.md)
 - [Core Capabilities & Security Invariants](#core-capabilities--security-invariants) (`#sec-03`)
 - [Governance & Runtime Invariants](#governance--runtime-invariants) (`#sec-04`)
 - [Target Personas & Discoverability](#target-personas--discoverability) (`#sec-05`)
-- [Comparative Matrix vs. Alternatives](#comparative-matrix-vs-alternatives) (`#sec-06`)
+- [At a glance](#comparative-matrix-vs-alternatives) (`#sec-06`)
 - [Start Here](#start-here) (`#sec-07`)
 - [Status](#status) (`#sec-08`)
 - [Install](#install) (`#sec-09`)
@@ -308,30 +304,23 @@ Homebase is purpose-built to solve architectural and operational challenges acro
   {"tool": "hb_ticket_list", "arguments": {"folder": "ACTIVE"}}
   ```
 
-### High-Intent Search & SEO Keywords
-
-- **English Intent:** `local-first LLM orchestration MCP server`, `offline agent memory SQLite WAL`, `stdio Model Context Protocol Ollama Qwen`, `multi-agent swarm planning persistent state`, `zero-egress MCP server enterprise AI`, `fail-closed engine seams MODE-CONTRACT`, `team-memory agent_id provenance`.
-- **German Intent:** `Local-First LLM-Orchestrierung MCP-Server`, `Offline Agenten-Memory SQLite WAL`, `Model Context Protocol Stdio-Server Ollama`, `Multi-Agenten Schwarmplanung persistenter Zustand`, `Zero-Egress MCP-Server Unternehmens-KI`, `Fail-Closed Schnittstellen MODE-CONTRACT`, `Team-Memory Agenten-Provenienz`.
-
 ---
 
 <a id="sec-06"></a><a id="comparative-matrix-vs-alternatives"></a>
-## Comparative Matrix vs. Alternatives
+## At a glance
 
-Homebase provides a uniquely comprehensive, local-first MCP capability stack compared to specialized or cloud-bound alternatives:
-
-| Architectural & Runtime Dimension | `ellmos-homebase-mcp` | Cloud Memory SaaS (Letta, Pinecone, LangSmith) | Generic Memory MCPs (mcp-server-memory, sqlite) | Heavy Agent Frameworks (CrewAI, AutoGen, LangGraph) | Ad-Hoc Scripts / Custom SQLite |
-|---|---|---|---|---|---|
-| **1. 100% Local-First & Zero Egress (`INV-LOCAL-01`)** | **Yes (100% local SQLite WAL, zero telemetry)** | No (Cloud-hosted, mandatory egress, PII risk) | Partial (Local file, but no strict egress contracts) | Variable (Often requires cloud API keys / SaaS) | Yes (Local, but no protocol guarantees) |
-| **2. Engine Seams & Fail-Closed (`INV-ENGINE-02`)** | **Yes (Strict `MODE-CONTRACT.md`, raises error on failure)** | No (Opaque cloud failovers) | No (Single hardcoded backend) | No (Unchecked exceptions / silent fallbacks) | No (Ad-hoc failure handling) |
-| **3. Canonical-Only Seams (`INV-SEAM-03`)** | **Yes (`hb_policy_*`, `hb_ticket_*`, `hb_lock_*` fail closed)** | No (No canonical system awareness) | No (No policy or lock integration) | No (No governance seam layer) | No (Manual coordination) |
-| **4. Team-Memory & Attribution (`INV-PROV-04`)** | **Yes (Native `agent_id` on facts, knowledge, tasks)** | Partial (User-level only, lacks multi-agent filters) | No (Single global unpartitioned graph) | Partial (In-memory agent state, lost on restart) | No (Manual schema management) |
-| **5. Credential-Free Discovery (`INV-CRED-05`)** | **Yes (Offline routing & swarm planning without tokens)** | No (Requires active paid cloud credentials) | No (No model routing or swarm tools) | No (Requires API keys for LLM planners) | No (No structured planning) |
-| **6. Plan-Only Staging Queues (`INV-STAGE-06`)** | **Yes (Safe connector queues & dry-run automation)** | No (Direct execution or none) | No (No connector or automation support) | No (Direct runtime side-effects) | No (Unsafe arbitrary execution) |
-| **7. Tool Breadth & Surface** | **51 Tools across 14 Modules in single stdio server** | 1-5 API endpoints | 2-5 basic tools | Framework-level Python library (not MCP native) | Fragmented CLI utilities |
-| **8. Multilingual Schema Parity (`INV-I18N-07`)** | **Yes (Full en, de, es, zh, ja, ru schema coverage)** | English only | English only | English only | English only / None |
-| **9. Non-Elevation Security (`INV-PERM-08`)** | **Yes (Unprivileged RunAsInvoker, dotfile defense)** | Cloud SaaS (Tenant-isolation trust model) | Variable (Local file permissions) | Variable (Often runs in root containers) | Variable (User scripts) |
-| **10. Security Response Targets (`INV-SLA-10`)** | **Best effort (48h Response, 5d Triage & 30d Remediation targets in `SECURITY.md`, no contractual SLA)** | Commercial SLA (Paid tiers only) | None / Best-effort community | None / Best-effort community | None |
+| Architectural & Runtime Dimension | `ellmos-homebase-mcp` |
+|---|---|
+| **1. 100% Local-First & Zero Egress (`INV-LOCAL-01`)** | **Yes (100% local SQLite WAL, zero telemetry)** |
+| **2. Engine Seams & Fail-Closed (`INV-ENGINE-02`)** | **Yes (Strict `MODE-CONTRACT.md`, raises error on failure)** |
+| **3. Canonical-Only Seams (`INV-SEAM-03`)** | **Yes (`hb_policy_*`, `hb_ticket_*`, `hb_lock_*` fail closed)** |
+| **4. Team-Memory & Attribution (`INV-PROV-04`)** | **Yes (Native `agent_id` on facts, knowledge, tasks)** |
+| **5. Credential-Free Discovery (`INV-CRED-05`)** | **Yes (Offline routing & swarm planning without tokens)** |
+| **6. Plan-Only Staging Queues (`INV-STAGE-06`)** | **Yes (Safe connector queues & dry-run automation)** |
+| **7. Tool Breadth & Surface** | **51 Tools across 14 Modules in single stdio server** |
+| **8. Multilingual Schema Parity (`INV-I18N-07`)** | **Yes (Full en, de, es, zh, ja, ru schema coverage)** |
+| **9. Non-Elevation Security (`INV-PERM-08`)** | **Yes (Unprivileged RunAsInvoker, dotfile defense)** |
+| **10. Security Response Targets (`INV-SLA-10`)** | **Best effort (48h Response, 5d Triage & 30d Remediation targets in `SECURITY.md`, no contractual SLA)** |
 
 ---
 
@@ -520,14 +509,6 @@ installed, the tool returns `status: unavailable` with
 ## Discovery Context
 
 Use `ellmos-homebase-mcp` when searching for a local-first, offline-capable MCP server that gives local LLMs (Ollama, Qwen, Llama, or similar) persistent memory, knowledge management, routing, and orchestration — without requiring any cloud dependency. External LLM providers can also use it as an MCP server, but local-first setups are the primary design target.
-
-Good search phrases:
-
-- `ellmos Homebase MCP server`
-- `local-first LLM orchestration MCP`
-- `MCP server SQLite memory knowledge routing`
-- `offline agent orchestration MCP server`
-- `MCP swarm planning persistent state API discovery`
 
 Not the same as Elmo/ELMO voice tools, AllenAI ELMo embeddings, Eclipse LMOS, generic cloud agent platforms, or single-purpose MCP memory servers.
 

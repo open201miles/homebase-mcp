@@ -510,14 +510,6 @@ installed, the tool returns `status: unavailable` with
 
 Use `ellmos-homebase-mcp` when searching for a local-first, offline-capable MCP server that gives local LLMs (Ollama, Qwen, Llama, or similar) persistent memory, knowledge management, routing, and orchestration — without requiring any cloud dependency. External LLM providers can also use it as an MCP server, but local-first setups are the primary design target.
 
-Good search phrases:
-
-- `ellmos Homebase MCP server`
-- `local-first LLM orchestration MCP`
-- `MCP server SQLite memory knowledge routing`
-- `offline agent orchestration MCP server`
-- `MCP swarm planning persistent state API discovery`
-
 Not the same as Elmo/ELMO voice tools, AllenAI ELMo embeddings, Eclipse LMOS, generic cloud agent platforms, or single-purpose MCP memory servers.
 
 ---

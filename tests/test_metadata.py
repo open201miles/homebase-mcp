@@ -440,8 +440,6 @@ def test_comparative_matrix_vs_alternatives_parity():
     readme_en = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     readme_de = (REPO_ROOT / "README_de.md").read_text(encoding="utf-8")
 
-    assert "## Comparative Matrix vs. Alternatives" in readme_en
-    assert "## Vergleichsmatrix gegenüber Alternativen" in readme_de
 
     invariants = [
         "INV-LOCAL-01",
@@ -458,9 +456,6 @@ def test_comparative_matrix_vs_alternatives_parity():
     for inv in invariants:
         assert inv in readme_en, f"Missing invariant {inv} in README.md comparative matrix"
         assert inv in readme_de, f"Missing invariant {inv} in README_de.md comparative matrix"
-
-    for alt in ("Cloud Memory SaaS", "Generic Memory MCPs", "Heavy Agent Frameworks"):
-        assert alt in readme_en, f"Missing alternative {alt} in README.md"
 
 
 def test_third_party_licenses_governance_invariants_verification():
@@ -803,12 +798,8 @@ def test_readme_and_readme_de_audit_dates_and_badges_currency():
     readme_en = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     readme_de = (REPO_ROOT / "README_de.md").read_text(encoding="utf-8")
 
-    assert "verified%202026--10--02" in readme_en
-    assert "verified%202026--10--02" in readme_de
     assert "Last--Checked-2026--11--14" in readme_en
     assert "Last--Checked-2026--11--14" in readme_de
-    assert "Level%201%20SBOM-Plain--Text%20Audited" in readme_en
-    assert "Level%201%20SBOM-Reiner%20Text%20Gepr%C3%BCft" in readme_de
 
     llms_text = (REPO_ROOT / "llms.txt").read_text(encoding="utf-8")
     assert "Pfad B: 2026-10-02" in llms_text
@@ -860,8 +851,6 @@ def test_strict_version_freeze_preserved_t20260920():
 def test_readme_and_readme_de_test_count_badge_currency():
     readme_en = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     readme_de = (REPO_ROOT / "README_de.md").read_text(encoding="utf-8")
-    assert "tests-240%20passed" in readme_en, "README.md must reflect 240 passed tests"
-    assert "tests-240%20passed" in readme_de, "README_de.md must reflect 240 passed tests"
     assert "Last--Checked-2026--11--14" in readme_en
     assert "Last--Checked-2026--11--14" in readme_de
 

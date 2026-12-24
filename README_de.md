@@ -20,15 +20,11 @@ Englisches README: [README.md](README.md)
 [![Python Matrix](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg)](https://nodejs.org/)
 [![Platforms](https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20macOS-informational.svg)](https://github.com/open201miles/homebase-mcp)
-[![Privacy](https://img.shields.io/badge/privacy-100%25%20Local--First%20%7C%20Zero--Egress-success.svg)](SECURITY.md)
 [![Storage](https://img.shields.io/badge/storage-SQLite%20(WAL)-blueviolet.svg)](https://sqlite.org/)
 [![MCP](https://img.shields.io/badge/MCP-stdio%20(51%20Tools)-blueviolet.svg)](https://modelcontextprotocol.io/)
 [![Status: alpha](https://img.shields.io/badge/status-0.1.0--alpha.29-orange.svg)](https://www.npmjs.com/package/ellmos-homebase-mcp)
-[![Tests](https://img.shields.io/badge/tests-240%20passed%20%7C%20100%25-brightgreen.svg)](tests/)
 [![Sicherheitsreaktion](https://img.shields.io/badge/security-48h%20Ziel%20%7C%20nach%20bestem%20Bem%C3%BChen-blue.svg)](SECURITY.md)
 [![Security: RunAsInvoker](https://img.shields.io/badge/security-RunAsInvoker%20(Non--Elevation)-success.svg)](SECURITY.md)
-[![Level 1 SBOM: Reiner Text](https://img.shields.io/badge/Level%201%20SBOM-Reiner%20Text%20Gepr%C3%BCft-brightgreen.svg)](THIRD_PARTY_LICENSES.txt)
-[![Audit](https://img.shields.io/badge/audit-verified%202026--10--02-brightgreen.svg)](MARKETING-LOG.txt)
 [![Last-Checked](https://img.shields.io/badge/Last--Checked-2026--11--14-success.svg)](CHANGELOG.md)
 [![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 [![LLMs-Ready](https://img.shields.io/badge/LLMs--Ready-llms.txt-blueviolet.svg)](llms.txt)
@@ -46,7 +42,7 @@ Englisches README: [README.md](README.md)
 - [Kernfähigkeiten & Sicherheitsinvarianten](#kernfähigkeiten--sicherheitsinvarianten) (`#sec-03`)
 - [Governance & Laufzeit-Invarianten](#governance--laufzeit-invarianten) (`#sec-04`)
 - [Zielgruppen & Auffindbarkeit](#zielgruppen--auffindbarkeit) (`#sec-05`)
-- [Vergleichsmatrix gegenüber Alternativen](#vergleichsmatrix-gegenüber-alternativen) (`#sec-06`)
+- [Eigenschaften im Überblick](#vergleichsmatrix-gegenüber-alternativen) (`#sec-06`)
 - [Einstieg](#einstieg) (`#sec-07`)
 - [Status](#status) (`#sec-08`)
 - [Installation](#installation) (`#sec-09`)
@@ -311,22 +307,20 @@ Homebase wurde speziell entwickelt, um architektonische und operative Herausford
 ---
 
 <a id="sec-06"></a><a id="vergleichsmatrix-gegenüber-alternativen"></a>
-## Vergleichsmatrix gegenüber Alternativen
+## Eigenschaften im Überblick
 
-Homebase bietet einen umfassenden, lokal-zentrierten Funktionsumfang im direkten Vergleich zu cloud-basierten oder isolierten Alternativen:
-
-| Architektur- & Laufzeitdimension | `ellmos-homebase-mcp` | Cloud Memory SaaS (Letta, Pinecone, LangSmith) | Generische Memory-MCPs (mcp-server-memory, sqlite) | Schwere Agenten-Frameworks (CrewAI, AutoGen, LangGraph) | Ad-Hoc Skripte / Benutzer-SQLite |
-|---|---|---|---|---|---|
-| **1. 100% Local-First & Zero Egress (`INV-LOCAL-01`)** | **Ja (100% lokales SQLite WAL, null Telemetrie)** | Nein (Cloud-hosted, obligatorischer Egress) | Teilweise (Lokale Datei, aber ohne strikte Garantien) | Variabel (Erfordert häufig Cloud-API-Schlüssel) | Ja (Lokal, aber ohne standardisiertes Protokoll) |
-| **2. Engine-Seams & Fail-Closed (`INV-ENGINE-02`)** | **Ja (Strikter `MODE-CONTRACT.md`, wirft Fehler bei Ausfall)** | Nein (Undurchsichtige Cloud-Failovers) | Nein (Fest verdrahtetes Backend) | Nein (Unbehandelte Ausnahmen / stiller Fallback) | Nein (Ad-Hoc Fehlerbehandlung) |
-| **3. Canonical-Only Seams (`INV-SEAM-03`)** | **Ja (`hb_policy_*`, `hb_ticket_*`, `hb_lock_*` fail-closed)** | Nein (Kein kanonisches Systemverständnis) | Nein (Keine Integration für Governance/Locks) | Nein (Keine Governance-Seams) | Nein (Manuelle Koordination) |
-| **4. Team-Memory & Attribution (`INV-PROV-04`)** | **Ja (Native `agent_id` auf Fakten, Wissen, Tasks)** | Teilweise (Nur Benutzerebene, keine Agentenfilter) | Nein (Einzelner globaler Graph) | Teilweise (Nur im RAM, nach Neustart verloren) | Nein (Manuelle Schemapflege) |
-| **5. Credential-Free Discovery (`INV-CRED-05`)** | **Ja (Offline-Routing & Schwarmplanung ohne Token)** | Nein (Erfordert aktive bezahlte Cloud-Zugänge) | Nein (Keine Routing- oder Schwarmtools) | Nein (Erfordert API-Keys für LLM-Planung) | Nein (Keine Strukturplanung) |
-| **6. Plan-Only Staging Queues (`INV-STAGE-06`)** | **Ja (Sichere Konnektoren-Queues & Dry-Run Automation)** | Nein (Direktausführung oder keine) | Nein (Keine Konnektoren-/Automationsunterstützung) | Nein (Direkte Laufzeit-Seiteneffekte) | Nein (Unsichere Ausführung) |
-| **7. Werkzeugbreite & Oberfläche** | **51 Tools über 14 Module in einem einzigen stdio-Server** | 1-5 API-Endpunkte | 2-5 elementare Tools | Framework-Bibliothek (nicht nativ MCP) | Fragmentierte CLI-Skripte |
-| **8. Mehrsprachige Schema-Parität (`INV-I18N-07`)** | **Ja (Vollständige Abdeckung: en, de, es, zh, ja, ru)** | Nur Englisch | Nur Englisch | Nur Englisch | Nur Englisch / Keine |
-| **9. Nicht-Eskalationssicherheit (`INV-PERM-08`)** | **Ja (Unprivilegierter RunAsInvoker-Betrieb)** | Cloud SaaS (Tenant-Isolationsmodell) | Variabel (Lokale Dateiberechtigungen) | Variabel (Läuft oft in Root-Containern) | Variabel (Benutzerskripte) |
-| **10. Sicherheits-Reaktionsziele (`INV-SLA-10`)** | **Nach bestem Bemühen (Ziele: 48h Antwort, 5d Triage & 30d Behebung in `SECURITY.md`, keine vertragliche SLA)** | Kommerzielles SLA (nur Bezahlpläne) | Keine / Community Best-Effort | Keine / Community Best-Effort | Keine |
+| Architektur- & Laufzeitdimension | `ellmos-homebase-mcp` |
+|---|---|
+| **1. 100% Local-First & Zero Egress (`INV-LOCAL-01`)** | **Ja (100% lokales SQLite WAL, null Telemetrie)** |
+| **2. Engine-Seams & Fail-Closed (`INV-ENGINE-02`)** | **Ja (Strikter `MODE-CONTRACT.md`, wirft Fehler bei Ausfall)** |
+| **3. Canonical-Only Seams (`INV-SEAM-03`)** | **Ja (`hb_policy_*`, `hb_ticket_*`, `hb_lock_*` fail-closed)** |
+| **4. Team-Memory & Attribution (`INV-PROV-04`)** | **Ja (Native `agent_id` auf Fakten, Wissen, Tasks)** |
+| **5. Credential-Free Discovery (`INV-CRED-05`)** | **Ja (Offline-Routing & Schwarmplanung ohne Token)** |
+| **6. Plan-Only Staging Queues (`INV-STAGE-06`)** | **Ja (Sichere Konnektoren-Queues & Dry-Run Automation)** |
+| **7. Werkzeugbreite & Oberfläche** | **51 Tools über 14 Module in einem einzigen stdio-Server** |
+| **8. Mehrsprachige Schema-Parität (`INV-I18N-07`)** | **Ja (Vollständige Abdeckung: en, de, es, zh, ja, ru)** |
+| **9. Nicht-Eskalationssicherheit (`INV-PERM-08`)** | **Ja (Unprivilegierter RunAsInvoker-Betrieb)** |
+| **10. Sicherheits-Reaktionsziele (`INV-SLA-10`)** | **Nach bestem Bemühen (Ziele: 48h Antwort, 5d Triage & 30d Behebung in `SECURITY.md`, keine vertragliche SLA)** |
 
 ---
 
